@@ -1,53 +1,61 @@
-# LostNFound
+# LostNFound | Web Application Platform
 
-## What is this repo about?
-LostNFound is a full-stack web application designed to help users report, track, and find lost items within a community. It provides a platform to create posts for lost and found items, leave comments for updates, manage user authentication securely, and includes moderation tools to maintain community guidelines.
+**Backend / API Developer — Grade A**
 
-**Core Stack:**
+LostNFound is a full-stack web application that helps users report, track, and find lost items within a community. Users can create posts for lost and found items, leave comments for updates, and use moderation tools to maintain community guidelines.
+
+## My Contributions (Backend / API)
+
+- **Node.js/Express REST APIs** for the platform's core resources.
+- **Post module** — the endpoints behind creating and managing lost-and-found posts.
+- **Multer multi-image upload with security validation** — file-type and upload checks so post photos are handled safely.
+- **JWT authentication** for secure user sessions.
+- **SQLite with better-sqlite3** as the database layer.
+
+## Tech Stack
+
 - **Frontend:** React, Vite, Tailwind CSS, Radix UI
 - **Backend:** Node.js, Express.js
 - **Database:** SQLite (via `better-sqlite3`)
+- **Auth & uploads:** JWT, Multer
 
-## What are the requirements of running it?
-To run this project locally, ensure you have the following installed on your machine:
-- **Node.js**: Version 18.x or higher is recommended.
-- **Package Manager**: npm (comes with Node.js), pnpm, or yarn.
+## Requirements
 
-## How to set up
+- **Node.js** 18.x or higher
+- **Package manager:** npm (comes with Node.js), pnpm, or yarn
 
-1. **Clone the repository:**
-   Download or clone the repository to your local machine and navigate into the project directory:
+## Setup
+
+1. **Clone the repository** and navigate into the project directory:
+
    ```bash
-   git clone <repository-url>
-   cd S351F-LostNFound
+   git clone https://github.com/WONG-HoYin/LostNFound.git
+   cd LostNFound
    ```
 
 2. **Install dependencies:**
-   Install all the required frontend and backend packages using npm (or your preferred package manager):
+
    ```bash
    npm install
    ```
 
-3. **Configure environment variables:**
-   Create a `.env` file in the root of your project directory. Add any necessary variables to configure your application (e.g., `PORT`, `JWT_SECRET`):
+3. **Configure environment variables:** create a `.env` file in the project root:
+
    ```env
    PORT=3000
-   # Add other required secrets here 
+   # Add other required secrets here
    ```
 
 4. **Run the development server:**
-   Start the application locally in development mode. This spins up both the Vite frontend and the Node.js Express backend:
+
    ```bash
    npm run dev
    ```
-   You can now access the application at `http://localhost:3000` (or whatever port you specified).
 
-5. **Building for Production (Optional):**
-   If you wish to create a production-ready build and run it:
+   Then access the application at `http://localhost:3000` (or the port you specified).
+
+5. **Build for production (optional):**
+
    ```bash
-   # Build the Vite frontend
    npm run build
-   
-   # Start the production Node.js server
-   npm run start
    ```
