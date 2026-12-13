@@ -3,8 +3,14 @@ const jwt = require('jsonwebtoken');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../../db/database.cjs');
 
+const JWT_SECRET = process.env.JWT_SECRET;
+
 // Register
 const register = async (req, res) => {
+    if (!JWT_SECRET) {
+        return res.status(500).json({ message: 'Server authentication is not configured' });
+    }
+
     const { username, email, password } = req.body;
 
     if (!username || !email || !password) {
@@ -25,7 +31,7 @@ const register = async (req, res) => {
             VALUES (?, ?, ?, ?)
         `).run(id, username, email, hashedPassword);
 
-        const token = jwt.sign({ id, username, role: 'user' }, process.env.JWT_SECRET || 'your-secret-key', { expiresIn: '24h' });
+        const token = jwt.sign({ id, username, role: 'user' }, JWT_SECRET, { expiresIn: '24h' });
         return res.status(201).json({ user: { id, name: username, email, role: 'user' }, token });
         // return res.status(201).json({ message: 'Account created successfully' });
 
@@ -37,6 +43,10 @@ const register = async (req, res) => {
 
 // Login
 const login = async (req, res) => {
+    if (!JWT_SECRET) {
+        return res.status(500).json({ message: 'Server authentication is not configured' });
+    }
+
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -56,7 +66,7 @@ const login = async (req, res) => {
 
         const token = jwt.sign(
             { id: user.id, role: user.role },
-            process.env.JWT_SECRET,
+            JWT_SECRET,
             { expiresIn: '15m' }
         );
 
@@ -94,6 +104,10 @@ const login = async (req, res) => {
 // TODO: need update
 // Refresh Token
 const refresh = (req, res) => {
+    if (!JWT_SECRET) {
+        return res.status(500).json({ message: 'Server authentication is not configured' });
+    }
+
     const refreshToken = req.cookies.refresh_token;
 
     if (!refreshToken) {
@@ -116,7 +130,7 @@ const refresh = (req, res) => {
 
         const accessToken = jwt.sign(
             { id: user.id, role: user.role },
-            process.env.JWT_SECRET,
+            JWT_SECRET,
             { expiresIn: '15m' }
         );
 
