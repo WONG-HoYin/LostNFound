@@ -2,18 +2,19 @@ const jwt = require('jsonwebtoken');
 
 const authMiddleware = (req, res, next) => {
     const authHeader = req.headers['authorization'];
-    console.log('Auth header:', authHeader);
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        console.log('No token provided or invalid format');
         return res.status(401).json({ message: 'Access denied. No token provided.' });
     }
 
     const token = authHeader.split(' ')[1];
 
+    if (!process.env.JWT_SECRET) {
+        return res.status(500).json({ message: 'Server authentication is not configured' });
+    }
+
     try {
-        req.user = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
-        console.log('Token verified, user:', req.user);
+        req.user = jwt.verify(token, process.env.JWT_SECRET);
         next();
     } catch (err) {
         console.log('Token verification failed:', err.message);
