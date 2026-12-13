@@ -19,9 +19,22 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({ 
+const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const ALLOWED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+
+const fileFilter = (req, file, cb) => {
+    const extension = path.extname(file.originalname).toLowerCase();
+    if (ALLOWED_MIME_TYPES.includes(file.mimetype) && ALLOWED_EXTENSIONS.includes(extension)) {
+        cb(null, true);
+    } else {
+        cb(new Error('Only JPG, PNG, WebP or GIF images are allowed'));
+    }
+};
+
+const upload = multer({
     storage: storage,
-    limits: { fileSize: 5 * 1024 * 1024 } // 5MB
+    limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+    fileFilter: fileFilter
 }).array('images', 5);
 
 /**
@@ -29,8 +42,7 @@ const upload = multer({
  */
 router.post('/upload', authMiddleware, (req, res) => {
     upload(req, res, function (err) {
-        if (err) return res.status(500).json({ error: err.message });
-        
+        if (err) return res.status(400).json({ error: err.message });
 
         if (!req.files || req.files.length === 0) {
             return res.status(400).json({ error: 'Please upload at least one file' });
